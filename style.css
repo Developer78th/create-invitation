@@ -628,3 +628,10 @@ body {
         background: rgba(0, 35, 20, 0.20) !important;
     }
 }
+@media (max-width: 768px) {
+    .invitation-screen {
+        background-size: 100% 100% !important;
+        background-position: center top !important;
+        background-repeat: no-repeat !important;
+    }
+}

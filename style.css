@@ -622,19 +622,28 @@ body {
 
 @media (max-width: 768px) {
     .invitation-screen {
-        min-height: 100vh !important;
+        position: relative;
+        isolation: isolate;
+        background: transparent !important;
+        min-height: 100vh;
         height: auto !important;
+    }
+
+    .invitation-screen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
 
         background-image:
             linear-gradient(
                 rgba(0, 35, 20, 0.25),
                 rgba(0, 35, 20, 0.35)
             ),
-            url("https://developer78th.github.io/shaadi/images/wedding-bg.png") !important;
+            url("https://developer78th.github.io/shaadi/images/wedding-bg.png");
 
-        background-size: 100% auto !important;
-        background-position: center top !important;
-        background-repeat: repeat-y !important;
-        background-attachment: scroll !important;
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: repeat-y;
     }
 }

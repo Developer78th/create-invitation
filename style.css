@@ -619,9 +619,19 @@ body {
 
 @media (max-width: 768px) {
     .invitation-screen {
-        background-size: 100% 100vh !important;
+        min-height: 100vh !important;
+        height: auto !important;
+
+        background-image:
+            linear-gradient(
+                rgba(0, 35, 20, 0.25),
+                rgba(0, 35, 20, 0.35)
+            ),
+            url("https://developer78th.github.io/shaadi/images/wedding-bg.png") !important;
+
+        background-size: cover !important;
         background-position: center top !important;
         background-repeat: no-repeat !important;
-        background-color: #032f24 !important;
+        background-attachment: fixed !important;
     }
 }

@@ -619,10 +619,9 @@ body {
 
 @media (max-width: 768px) {
     .invitation-screen {
-        background-size: 100% auto !important;
+        background-size: 100% 100vh !important;
         background-position: center top !important;
-        background-repeat: repeat-y !important;
+        background-repeat: no-repeat !important;
         background-color: #032f24 !important;
-        min-height: 1000vh !important;
     }
 }

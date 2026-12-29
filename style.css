@@ -619,25 +619,6 @@ body {
 
 @media (max-width: 768px) {
     .invitation-screen {
-        background-position: center center;
-        background-size: cover;
-        background-attachment: scroll;
-    }
-
-    .invitation-card {
-        background: rgba(0, 35, 20, 0.20) !important;
-    }
-}
-@media (max-width: 768px) {
-    .invitation-screen {
-        background-size: cover !important;
-        background-position: center top !important;
-        background-repeat: no-repeat !important;
-        background-attachment: scroll !important;
-    }
-}
-@media (max-width: 768px) {
-    .invitation-screen {
         background-image:
             linear-gradient(
                 rgba(0, 35, 20, 0.15),

@@ -617,6 +617,9 @@ body {
 
 /* Mobile background */
 
+
+/* MOBILE: REPEAT WEDDING BACKGROUND */
+
 @media (max-width: 768px) {
     .invitation-screen {
         min-height: 100vh !important;
@@ -629,9 +632,9 @@ body {
             ),
             url("https://developer78th.github.io/shaadi/images/wedding-bg.png") !important;
 
-        background-size: cover !important;
+        background-size: 100% auto !important;
         background-position: center top !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
+        background-repeat: repeat-y !important;
+        background-attachment: scroll !important;
     }
 }

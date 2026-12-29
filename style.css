@@ -623,6 +623,6 @@ body {
         background-position: center top !important;
         background-repeat: repeat-y !important;
         background-color: #032f24 !important;
-        min-height: 100vh !important;
+        min-height: 1000vh !important;
     }
 }

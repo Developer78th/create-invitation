@@ -630,8 +630,9 @@ body {
 }
 @media (max-width: 768px) {
     .invitation-screen {
-        background-size: 100% 100% !important;
+        background-size: cover !important;
         background-position: center top !important;
         background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
     }
 }

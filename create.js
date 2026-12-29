@@ -27,36 +27,49 @@ const eventInputs = {
     }
 };
 
-// Enable event options when checkbox is selected
+// Enable or disable fields according to event selection
+function updateEventFields(eventName) {
+    const fields = eventInputs[eventName];
+
+    if (!fields) return;
+
+    const checkbox = document.querySelector(
+        `input[name="event"][value="${eventName}"]`
+    );
+
+    if (!checkbox) return;
+
+    fields.mode.disabled = !checkbox.checked;
+
+    fields.persons.disabled =
+        !checkbox.checked || fields.mode.value !== "limited";
+}
+
+// Event checkbox listeners
 document.querySelectorAll('input[name="event"]').forEach(checkbox => {
     checkbox.addEventListener("change", function () {
-        const fields = eventInputs[this.value];
-
-        fields.mode.disabled = !this.checked;
-        fields.persons.disabled =
-            !this.checked || fields.mode.value !== "limited";
+        updateEventFields(this.value);
     });
 });
 
-// Enable person count only for Limited Persons
-Object.values(eventInputs).forEach(fields => {
+// Dropdown listeners
+Object.entries(eventInputs).forEach(([eventName, fields]) => {
     fields.mode.addEventListener("change", function () {
-        const checkbox = this.closest(".event-box")
-            .querySelector('input[name="event"]');
-
-        fields.persons.disabled =
-            !checkbox.checked || this.value !== "limited";
+        updateEventFields(eventName);
     });
+
+    // Set correct initial state
+    updateEventFields(eventName);
 });
 
-// Generate secure invitation
+// Generate invitation
 invitationForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const guestName = guestInput.value.trim();
 
     if (!guestName || guestName.length > 100) {
-        alert("Please enter a guest name (maximum 100 characters).");
+        alert("Please enter a valid guest name.");
         return;
     }
 
@@ -69,12 +82,11 @@ invitationForm.addEventListener("submit", async function (event) {
         return;
     }
 
-    // Get Turnstile verification token
     const turnstileToken =
         document.querySelector('[name="cf-turnstile-response"]')?.value;
 
     if (!turnstileToken) {
-        alert("Please complete the security verification.");
+        alert("Please complete security verification.");
         return;
     }
 
@@ -94,7 +106,7 @@ invitationForm.addEventListener("submit", async function (event) {
             const count = Number(fields.persons.value);
 
             if (!Number.isInteger(count) || count < 1 || count > 100) {
-                alert("Enter a valid number of persons for " + eventName);
+                alert("Enter a valid person count for " + eventName);
                 return;
             }
 
@@ -104,13 +116,6 @@ invitationForm.addEventListener("submit", async function (event) {
             };
         }
     }
-
-    const invitationData = {
-        guestName,
-        events: eventNames,
-        persons,
-        turnstileToken
-    };
 
     const submitButton = invitationForm.querySelector(
         'button[type="submit"]'
@@ -125,7 +130,12 @@ invitationForm.addEventListener("submit", async function (event) {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(invitationData)
+            body: JSON.stringify({
+                guestName,
+                events: eventNames,
+                persons,
+                turnstileToken
+            })
         });
 
         const result = await response.json();
@@ -142,25 +152,20 @@ invitationForm.addEventListener("submit", async function (event) {
 
         alert("Invitation created successfully!");
 
-        // Reset Turnstile after successful generation
-        if (window.turnstile) {
-            window.turnstile.reset();
-        }
+        window.turnstile?.reset();
 
     } catch (error) {
         console.error(error);
         alert(error.message || "Unable to generate invitation.");
+        window.turnstile?.reset();
 
-        if (window.turnstile) {
-            window.turnstile.reset();
-        }
     } finally {
         submitButton.disabled = false;
         submitButton.textContent = "Generate Invitation Link";
     }
 });
 
-// Copy invitation link
+// Copy link
 copyLinkBtn.addEventListener("click", async function () {
     if (!generatedLink.value) return;
 
@@ -174,12 +179,9 @@ copyLinkBtn.addEventListener("click", async function () {
     }
 });
 
-// Share on WhatsApp
+// WhatsApp sharing
 whatsappBtn.addEventListener("click", function () {
-    if (!generatedLink.value) {
-        alert("Please generate an invitation first.");
-        return;
-    }
+    if (!generatedLink.value) return;
 
     const message =
         "You are invited to our wedding celebration! 💚\n\n" +

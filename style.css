@@ -578,3 +578,53 @@ body {
     font-size: 15px;
     margin-top: 15px;
 }
+
+/* SAME WEDDING BACKGROUND FOR GENERATOR */
+
+body {
+    background: #032f24;
+}
+
+.invitation-screen {
+    background:
+        linear-gradient(
+            rgba(0, 35, 20, 0.30),
+            rgba(0, 35, 20, 0.45)
+        ),
+        url("https://developer78th.github.io/shaadi/images/wedding-bg.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    min-height: 100vh;
+}
+
+/* Transparent generator card */
+
+.invitation-card {
+    background: rgba(0, 35, 20, 0.25) !important;
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    border: 2px solid #d6ad48;
+}
+
+/* Transparent event boxes */
+
+.event-box {
+    background: rgba(0, 35, 20, 0.25) !important;
+}
+
+/* Mobile background */
+
+@media (max-width: 768px) {
+    .invitation-screen {
+        background-position: center center;
+        background-size: cover;
+        background-attachment: scroll;
+    }
+
+    .invitation-card {
+        background: rgba(0, 35, 20, 0.20) !important;
+    }
+}

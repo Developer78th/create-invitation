@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ali & Rabia - Create Invitation</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
+    </script>
 </head>
 
 <body>
@@ -23,8 +24,7 @@
             <form id="invitationForm">
 
                 <label for="guestInput">Guest Name</label>
-                <input type="text" id="guestInput"
-                    placeholder="Enter guest name" required>
+                <input type="text" id="guestInput" placeholder="Enter guest name" required>
 
                 <h3>Select Events & Guest Limits</h3>
 
@@ -39,8 +39,7 @@
                         <option value="limited" selected>Limited Persons</option>
                     </select>
 
-                    <input type="number" id="personsMehndi"
-                        min="1" max="50" value="1" disabled>
+                    <input type="number" id="personsMehndi" min="1" max="50" value="1" disabled>
                 </div>
 
                 <div class="event-box event-option">
@@ -54,8 +53,7 @@
                         <option value="limited" selected>Limited Persons</option>
                     </select>
 
-                    <input type="number" id="personsBaraat"
-                        min="1" max="50" value="1" disabled>
+                    <input type="number" id="personsBaraat" min="1" max="50" value="1" disabled>
                 </div>
 
                 <div class="event-box event-option">
@@ -69,8 +67,9 @@
                         <option value="limited" selected>Limited Persons</option>
                     </select>
 
-                    <input type="number" id="personsWalima"
-                        min="1" max="50" value="1" disabled>
+                    <input type="number" id="personsWalima" min="1" max="50" value="1" disabled>
+                </div>
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAHG005aU-ZHesQNx">
                 </div>
 
                 <button type="submit" class="gold-button">
@@ -84,8 +83,7 @@
 
                 <h3>Invitation Created!</h3>
 
-                <input type="text" id="generatedLink"
-                    placeholder="Generated invitation link">
+                <input type="text" id="generatedLink" placeholder="Generated invitation link">
 
                 <button type="button" id="copyLinkBtn" class="gold-button">
                     Copy Invitation Link
@@ -102,4 +100,5 @@
     <script src="js/create.js"></script>
 
 </body>
+
 </html>
